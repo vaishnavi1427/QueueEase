@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Patient Details - QueueEase{% endblock %}
+{% block heading %}Patient Visit Details{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <h2>Patient Information</h2>
+
+    <h3>{{ patient.patient_code }}</h3>
+    <p>{{ patient.name }} · {{ patient.phone }}</p>
+    <p><strong>Status:</strong> {{ patient.status }}</p>
+</div>
+
+<div class="panel">
+    <h2>Return-Time Recommendation</h2>
+    <p>
+        QueueEase estimates the next eligible service time
+        using current workload, service duration and staff capacity.
+    </p>
+
+    <p><strong>{{ return_recommendation }}</strong></p>
+
+    <small>
+        This is an approximate operational estimate and may change
+        as the clinic workload changes.
+    </small>
+</div>
+
+<div class="panel">
+    <h2>Patient Journey</h2>
+    <p>Track each service stage from registration to completion.</p>
+
+    {% for stage in patient.stages %}
+
+    <div class="journey-step">
+        <h3>{{ stage.sequence }}. {{ stage.service.name }}</h3>
+
+        <p>{{ stage.service.description }}</p>
+
+        <p>
+            <strong>Status:</strong> {{ stage.status }}
+        </p>
+
+        {% if stage.started_at %}
+        <p>
+            Started: {{ stage.started_at.strftime('%d %b, %I:%M %p') }}
+        </p>
+        {% endif %}
+
+        {% if stage.completed_at %}
+        <p>
+            Completed: {{ stage.completed_at.strftime('%d %b, %I:%M %p') }}
+        </p>
+        {% endif %}
+
+        {% if stage.status == "Waiting" %}
+        <form
+            method="POST"
+            action="{{ url_for('start_service', stage_id=stage.id) }}"
+        >
+            <button type="submit" class="btn btn-primary">
+                Start Service
+            </button>
+        </form>
+
+        {% elif stage.status == "In Progress" %}
+        <form
+            method="POST"
+            action="{{ url_for('finish_service', stage_id=stage.id) }}"
+        >
+            <button type="submit" class="btn btn-primary">
+                Complete Service
+            </button>
+        </form>
+
+        {% else %}
+        <p><strong>Service completed</strong></p>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+</div>
+
+<a href="{{ url_for('patients') }}">← Back to Patient Visits</a>
+
+{% endblock %}

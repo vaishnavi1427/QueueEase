@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Services | QueueEase{% endblock %}
+{% block heading %}Clinic Services{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+    <h2>Available Clinic Services</h2>
+    <p class="muted">View service capacity and estimated processing duration.</p>
+
+    <div class="service-grid">
+        {% for service in services %}
+        <div class="service-card">
+            <div class="service-icon">{{ loop.index }}</div>
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+
+            <div class="service-metrics">
+                <div>
+                    <strong>{{ service.average_duration }} min</strong>
+                    <small>Average duration</small>
+                </div>
+                <div>
+                    <strong>{{ service.capacity }}</strong>
+                    <small>Staff capacity</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QueueEase{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <div>
+                <h2>QueueEase</h2>
+                <small>Clinic Flow Manager</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('register') }}">Register Patient</a>
+            <a href="{{ url_for('patients') }}">Patient Visits</a>
+            <a href="{{ url_for('services') }}">Service Management</a>
+            <a href="{{ url_for('analytics') }}">Flow Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Healthcare Operations
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>{% block heading %}Dashboard{% endblock %}</h1>
+                <p>Intelligent Clinic Visit Flow Optimisation</p>
+            </div>
+            <span class="system-status">● System Active</span>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

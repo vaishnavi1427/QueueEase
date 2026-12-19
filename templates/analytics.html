@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics - QueueEase{% endblock %}
+{% block heading %}Clinic Analytics{% endblock %}
+
+{% block content %}
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <h3>Total Patients</h3>
+        <h2>{{ data.total_patients }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Active Visits</h3>
+        <h2>{{ data.active_visits }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Completed Visits</h3>
+        <h2>{{ data.completed_visits }}</h2>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Service Performance</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Waiting</th>
+                <th>In Progress</th>
+                <th>Completed</th>
+                <th>Average Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in data.service_data %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.waiting }}</td>
+                <td>{{ item.in_progress }}</td>
+                <td>{{ item.completed }}</td>
+                <td>{{ item.average_duration }} min</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

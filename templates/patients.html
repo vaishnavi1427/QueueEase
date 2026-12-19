@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Patient Visits | QueueEase{% endblock %}
+{% block heading %}Patient Visits{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h2>All Patient Records</h2>
+            <p>Monitor registered patient visits and their progress.</p>
+        </div>
+        <a href="{{ url_for('register') }}" class="btn primary">+ Register Patient</a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="patientSearch" placeholder="Search by patient name or ID...">
+    </div>
+
+    <div class="table-wrap">
+        <table id="patientTable">
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Registered At</th>
+                    <th>Status</th>
+                    <th>Visit Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.patient_code }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.phone }}</td>
+                    <td>{{ patient.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                    <td><span class="status {{ patient.status|lower }}">{{ patient.status }}</span></td>
+                    <td>
+                        <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">View Visit</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No patient records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

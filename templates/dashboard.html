@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - QueueEase{% endblock %}
+{% block heading %}Clinic Overview{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Intelligent Clinic Visit Flow Optimisation</h2>
+    <p>Monitor patient movement and identify service bottlenecks.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary">
+        + Register Patient
+    </a>
+</div>
+
+<div class="stat-grid">
+
+    <div class="stat-card">
+        <span>Active Services</span>
+        <h2>{{ services|length }}</h2>
+        <p>Available clinic services</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Patients Registered Today</span>
+        <h2>{{ today_count }}</h2>
+        <p>All registrations today</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Detected Bottlenecks</span>
+        <h2>{{ detected_count }}</h2>
+        <p>Services with high workload</p>
+    </div>
+
+</div>
+
+<div class="panel">
+    <h2>Service Bottleneck Monitor</h2>
+    <p>Current workload and staff capacity across clinic services.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Waiting</th>
+                    <th>In Progress</th>
+                    <th>Estimated Workload</th>
+                    <th>Staff Capacity</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in bottlenecks %}
+                <tr>
+                    <td>{{ item.service }}</td>
+                    <td>{{ item.waiting }}</td>
+                    <td>{{ item.in_progress }}</td>
+                    <td>{{ item.estimated_load }} min</td>
+                    <td>{{ item.capacity }}</td>
+                    <td>
+                        <strong>{{ item.level }}</strong>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Workload Recommendations</h2>
+
+    {% for recommendation in recommendations %}
+        <p>{{ recommendation }}</p>
+    {% endfor %}
+</div>
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>Recent Patient Visits</h2>
+        <a href="{{ url_for('patients') }}">View all →</a>
+    </div>
+
+    <p>Latest five registered patient records.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Registered</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.patient_code }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                    <td>{{ patient.status }}</td>
+                    <td>
+                        <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">
+                            View
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No patients registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

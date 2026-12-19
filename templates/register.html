@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register Patient | QueueEase{% endblock %}
+{% block heading %}Patient Registration{% endblock %}
+
+{% block content %}
+
+<section class="panel form-panel">
+    <h2>New Patient Visit</h2>
+    <p class="muted">Register a patient and select the services required.</p>
+
+    <form method="POST" class="patient-form">
+        <div class="form-group">
+            <label>Patient Name</label>
+            <input type="text" name="name" placeholder="Enter patient name" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter phone number" required maxlength="15">
+        </div>
+
+        <div class="form-group">
+            <label>Select Required Services</label>
+            <p class="muted">Select services in the order they should be performed.</p>
+
+            <div class="service-options">
+                {% for service in services %}
+                <label class="service-option">
+                    <input type="checkbox" name="services" value="{{ service.id }}">
+                    <span>
+                        <strong>{{ service.name }}</strong>
+                        <small>{{ service.description }} · {{ service.average_duration }} min average</small>
+                    </span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn primary">Register Patient</button>
+    </form>
+</section>
+
+{% endblock %}
